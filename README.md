@@ -1,4 +1,4 @@
- آنلاین رزرو غذا (Food Reservation System)
+سامانه آنلاین رزرو غذا (Food Reservation System)
 
 معرفی پروژه
 
