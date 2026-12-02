@@ -1,4 +1,22 @@
 <h1 align="center">🍽️ سامانه آنلاین رزرو غذا</h1>
+
+<p align="center">
+  <strong>Food Reservation System</strong>
+</p>
+
+<p align="center">
+  <a href="https://shabnamnoori.github.io/food-reservation-system/">
+    🌐 مشاهده نسخه آنلاین پروژه
+  </a>
+</p>
+
+<p align="center">
+  <a href="https://shabnamnoori.github.io/food-reservation-system/">
+    <img src="https://img.shields.io/badge/Live-Demo-637545?style=for-the-badge&logo=github" alt="Live Demo">
+  </a>
+</p>
+
+---
 <h3 align="center">Food Reservation System</h3><hr><h2>📌 معرفی پروژه</h2><p>
 این پروژه با هدف طراحی و پیاده‌سازی یک سامانه آنلاین رزرو غذا انجام می‌شود.
 کاربران می‌توانند غذاهای روز را مشاهده کنند، غذای موردنظر خود را رزرو کنند و وضعیت رزرو خود را پیگیری کنند.
@@ -9,6 +27,7 @@
 <li>پیگیری وضعیت رزرو</li>
 <li>مدیریت غذاها و رزروها</li>
 <li>ورود و ثبت‌نام کاربران</li>
+  
 </ul><h2>🛠️ فناوری‌های مورد استفاده</h2><ul>
 <li>HTML</li>
 <li>CSS</li>
