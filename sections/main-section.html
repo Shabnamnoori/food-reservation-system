@@ -1,0 +1,742 @@
+<style>
+/* =====================================
+   MAIN SECTION - FOOD RESERVATION
+===================================== */
+@import url("../bootstrap-icons/bootstrap-icons.css");
+.main-section {
+    direction: rtl;
+    color: #455230;
+    overflow: hidden;
+}
+
+.main-section * {
+    box-sizing: border-box;
+}
+
+.main-container {
+    width: min(1150px, 92%);
+    margin: auto;
+}
+
+/* =====================================
+   HERO SECTION
+===================================== */
+
+.hero-section {
+    background: linear-gradient(135deg, #EBEBD8 0%, #f5f3e8 100%);
+    padding: 75px 0;
+    position: relative;
+}
+
+.hero-content {
+    display: grid;
+    grid-template-columns: 1.1fr 0.9fr;
+    align-items: center;
+    gap: 50px;
+}
+
+.hero-text {
+    max-width: 580px;
+}
+
+.hero-label {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: #dce1ce;
+    color: #637545;
+    padding: 9px 16px;
+    border-radius: 30px;
+    font-size: 14px;
+    margin-bottom: 22px;
+}
+
+.hero-label i {
+    font-size: 17px;
+}
+
+.hero-title {
+    font-size: clamp(30px, 4vw, 48px);
+    line-height: 1.7;
+    font-weight: bold;
+    color: #455230;
+    margin-bottom: 15px;
+}
+
+.hero-title span {
+    color: #637545;
+}
+
+.hero-description {
+    font-size: 16px;
+    line-height: 2.2;
+    color: #6b715e;
+    margin-bottom: 28px;
+}
+
+.hero-buttons {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+}
+
+.hero-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 9px;
+    padding: 13px 25px;
+    border-radius: 10px;
+    text-decoration: none;
+    font-size: 15px;
+    transition: 0.3s;
+}
+
+.hero-btn-primary {
+    background: #637545;
+    color: #fff;
+}
+
+.hero-btn-primary:hover {
+    background: #455230;
+    transform: translateY(-3px);
+}
+
+.hero-btn-secondary {
+    border: 1px solid #637545;
+    color: #455230;
+    background: transparent;
+}
+
+.hero-btn-secondary:hover {
+    background: #637545;
+    color: #fff;
+}
+
+/* Hero Visual */
+
+.hero-visual {
+    min-height: 350px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+}
+
+.food-circle {
+    width: 310px;
+    height: 310px;
+    border-radius: 50%;
+    background: #9BA685;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    box-shadow: 0 20px 45px rgba(69, 82, 48, 0.15);
+}
+
+.food-circle::before {
+    content: "";
+    position: absolute;
+    width: 245px;
+    height: 245px;
+    border-radius: 50%;
+    background: #EBEBD8;
+}
+
+.food-emoji {
+    position: relative;
+    z-index: 1;
+    font-size: 135px;
+    filter: drop-shadow(0 12px 8px rgba(0,0,0,0.12));
+}
+
+.floating-card {
+    position: absolute;
+    background: #fff;
+    padding: 13px 17px;
+    border-radius: 13px;
+    box-shadow: 0 8px 25px rgba(0,0,0,0.08);
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 13px;
+}
+
+.floating-card i {
+    color: #637545;
+    font-size: 23px;
+}
+
+.floating-card-one {
+    top: 35px;
+    right: 0;
+}
+
+.floating-card-two {
+    bottom: 35px;
+    left: 0;
+}
+
+/* =====================================
+   INTRO STRIP
+===================================== */
+
+.intro-strip {
+    background: #637545;
+    color: #fff;
+    padding: 25px 0;
+}
+
+.intro-strip-content {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+}
+
+.intro-item {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 13px;
+    text-align: right;
+}
+
+.intro-item i {
+    font-size: 29px;
+    color: #EBEBD8;
+}
+
+.intro-item strong {
+    display: block;
+    font-size: 15px;
+    margin-bottom: 4px;
+}
+
+.intro-item small {
+    color: #e2e7d8;
+    font-size: 12px;
+}
+
+/* =====================================
+   SECTION COMMON
+===================================== */
+
+.home-section {
+    padding: 75px 0;
+}
+
+.section-heading {
+    text-align: center;
+    margin-bottom: 40px;
+}
+
+.section-heading span {
+    color: #637545;
+    font-size: 14px;
+    font-weight: bold;
+}
+
+.section-heading h2 {
+    font-size: 29px;
+    color: #455230;
+    margin: 12px 0;
+}
+
+.section-heading p {
+    color: #777d6b;
+    font-size: 14px;
+    line-height: 2;
+}
+
+/* =====================================
+   FEATURES
+===================================== */
+
+.features-section {
+    background: #fff;
+}
+
+.features-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 20px;
+}
+
+.feature-card {
+    background: #f7f7f0;
+    border: 1px solid #e9eadf;
+    border-radius: 15px;
+    padding: 28px 18px;
+    text-align: center;
+    transition: 0.3s;
+}
+
+.feature-card:hover {
+    transform: translateY(-7px);
+    box-shadow: 0 12px 25px rgba(69, 82, 48, 0.09);
+}
+
+.feature-icon {
+    width: 62px;
+    height: 62px;
+    background: #e4e8d9;
+    color: #637545;
+    border-radius: 17px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto 18px;
+    font-size: 27px;
+}
+
+.feature-card h3 {
+    font-size: 16px;
+    margin-bottom: 10px;
+    color: #455230;
+}
+
+.feature-card p {
+    font-size: 13px;
+    line-height: 2;
+    color: #777d6b;
+}
+
+/* =====================================
+   HOW IT WORKS
+===================================== */
+
+.steps-section {
+    background: #EBEBD8;
+}
+
+.steps-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 25px;
+}
+
+.step-card {
+    background: #fff;
+    padding: 30px 22px;
+    border-radius: 15px;
+    text-align: center;
+    position: relative;
+}
+
+.step-number {
+    width: 42px;
+    height: 42px;
+    background: #637545;
+    color: #fff;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto 18px;
+    font-weight: bold;
+    font-size: 17px;
+}
+
+.step-card i {
+    display: block;
+    font-size: 31px;
+    color: #637545;
+    margin-bottom: 15px;
+}
+
+.step-card h3 {
+    font-size: 16px;
+    margin-bottom: 10px;
+}
+
+.step-card p {
+    color: #777d6b;
+    font-size: 13px;
+    line-height: 2;
+}
+
+/* =====================================
+   CALL TO ACTION
+===================================== */
+
+.cta-section {
+    padding: 65px 0;
+    background: #fff;
+}
+
+.cta-box {
+    background: #455230;
+    border-radius: 20px;
+    padding: 45px 25px;
+    text-align: center;
+    color: #fff;
+    position: relative;
+    overflow: hidden;
+}
+
+.cta-box h2 {
+    font-size: 27px;
+    margin-bottom: 13px;
+}
+
+.cta-box p {
+    color: #e2e7d8;
+    font-size: 14px;
+    line-height: 2;
+    margin-bottom: 24px;
+}
+
+.cta-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 9px;
+    background: #EBEBD8;
+    color: #455230;
+    text-decoration: none;
+    padding: 13px 27px;
+    border-radius: 9px;
+    font-size: 15px;
+    font-weight: bold;
+    transition: 0.3s;
+}
+
+.cta-btn:hover {
+    background: #fff;
+    transform: translateY(-3px);
+}
+
+/* =====================================
+   RESPONSIVE
+===================================== */
+
+@media (max-width: 900px) {
+    .hero-content {
+        gap: 20px;
+    }
+
+    .food-circle {
+        width: 260px;
+        height: 260px;
+    }
+
+    .food-circle::before {
+        width: 205px;
+        height: 205px;
+    }
+
+    .food-emoji {
+        font-size: 110px;
+    }
+
+    .features-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (max-width: 650px) {
+    .hero-section {
+        padding: 45px 0;
+    }
+
+    .hero-content {
+        grid-template-columns: 1fr;
+        text-align: center;
+    }
+
+    .hero-text {
+        margin: auto;
+    }
+
+    .hero-buttons {
+        justify-content: center;
+    }
+
+    .hero-visual {
+        min-height: 290px;
+        margin-top: 15px;
+    }
+
+    .food-circle {
+        width: 230px;
+        height: 230px;
+    }
+
+    .food-circle::before {
+        width: 180px;
+        height: 180px;
+    }
+
+    .food-emoji {
+        font-size: 95px;
+    }
+
+    .floating-card-one {
+        right: 0;
+    }
+
+    .floating-card-two {
+        left: 0;
+    }
+
+    .intro-strip-content {
+        grid-template-columns: 1fr;
+        gap: 22px;
+    }
+
+    .intro-item {
+        justify-content: flex-start;
+        padding-right: 15%;
+    }
+
+    .home-section {
+        padding: 50px 0;
+    }
+
+    .features-grid {
+        grid-template-columns: 1fr 1fr;
+        gap: 12px;
+    }
+
+    .feature-card {
+        padding: 22px 12px;
+    }
+
+    .steps-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .section-heading h2 {
+        font-size: 24px;
+    }
+
+    .cta-box h2 {
+        font-size: 22px;
+    }
+}
+
+@media (max-width: 380px) {
+    .features-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .hero-title {
+        font-size: 28px;
+    }
+}
+</style>
+
+
+<div class="main-section">
+
+    <!-- HERO -->
+    <section class="hero-section">
+        <div class="main-container hero-content">
+
+            <div class="hero-text">
+
+                <div class="hero-label">
+                    <i class="bi bi-stars"></i>
+                    تجربه‌ای ساده‌تر برای انتخاب غذا
+                </div>
+
+                <h1 class="hero-title">
+                    غذای دلخواهت،
+                    <span>فقط با چند کلیک!</span>
+                </h1>
+
+                <p class="hero-description">
+                    با سامانه آنلاین رزرو غذا، منوی روز را مشاهده کن،
+                    غذای مورد علاقه‌ات را انتخاب کن و بدون انتظار در صف،
+                    رزرو خود را به آسانی ثبت و پیگیری کن.
+                </p>
+
+                <div class="hero-buttons">
+
+                    <a href="pages/reservation.html"
+                       class="hero-btn hero-btn-primary">
+                        <i class="bi bi-calendar-check"></i>
+                        رزرو غذا
+                    </a>
+
+                    <a href="pages/menu.html"
+                       class="hero-btn hero-btn-secondary">
+                        <i class="bi bi-journal-text"></i>
+                        مشاهده منوی غذا
+                    </a>
+
+                </div>
+            </div>
+
+
+            <div class="hero-visual">
+
+                <div class="food-circle">
+                    <span class="food-emoji">🍛</span>
+                </div>
+
+                <div class="floating-card floating-card-one">
+                    <i class="bi bi-check-circle-fill"></i>
+                    <span>رزرو آسان غذا</span>
+                </div>
+
+                <div class="floating-card floating-card-two">
+                    <i class="bi bi-clock-history"></i>
+                    <span>صرفه‌جویی در زمان</span>
+                </div>
+
+            </div>
+
+        </div>
+    </section>
+
+
+    <!-- INTRO STRIP -->
+    <section class="intro-strip">
+        <div class="main-container intro-strip-content">
+
+            <div class="intro-item">
+                <i class="bi bi-grid"></i>
+                <div>
+                    <strong>منوی متنوع</strong>
+                    <small>مشاهده غذاهای قابل انتخاب</small>
+                </div>
+            </div>
+
+            <div class="intro-item">
+                <i class="bi bi-calendar2-check"></i>
+                <div>
+                    <strong>رزرو آسان</strong>
+                    <small>ثبت سفارش در چند مرحله ساده</small>
+                </div>
+            </div>
+
+            <div class="intro-item">
+                <i class="bi bi-receipt"></i>
+                <div>
+                    <strong>پیگیری رزرو</strong>
+                    <small>مشاهده وضعیت درخواست‌ها</small>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+
+    <!-- FEATURES -->
+    <section class="home-section features-section">
+        <div class="main-container">
+
+            <div class="section-heading">
+                <span>چرا سامانه رزرو غذا؟</span>
+                <h2>تجربه‌ای راحت و سریع</h2>
+                <p>
+                    امکاناتی برای اینکه انتخاب و رزرو غذای روزانه ساده‌تر شود.
+                </p>
+            </div>
+
+   <div class="features-grid">
+
+    <div class="feature-card">
+        <div class="feature-icon">
+            <i class="bi bi-grid-3x3-gap-fill"></i>
+        </div>
+        <h3>انتخاب متنوع</h3>
+        <p>غذاهای مختلف را مشاهده کن و متناسب با سلیقه خود انتخاب کن.</p>
+    </div>
+
+    <div class="feature-card">
+        <div class="feature-icon">
+            <i class="bi bi-phone-fill"></i>
+        </div>
+        <h3>دسترسی آسان</h3>
+        <p>از طریق موبایل، تبلت یا رایانه به سامانه دسترسی داشته باش.</p>
+    </div>
+
+    <div class="feature-card">
+        <div class="feature-icon">
+            <i class="bi bi-clock-history"></i>
+        </div>
+        <h3>صرفه‌جویی در زمان</h3>
+        <p>بدون نیاز به مراجعه حضوری، غذای مورد نظرت را رزرو کن.</p>
+    </div>
+
+    <div class="feature-card">
+        <div class="feature-icon">
+            <i class="bi bi-clipboard2-check-fill"></i>
+        </div>
+        <h3>پیگیری آسان</h3>
+        <p>وضعیت رزروهای خود را از طریق بخش پیگیری مشاهده کن.</p>
+    </div>
+
+</div>
+
+    <!-- HOW IT WORKS -->
+    <section class="home-section steps-section">
+        <div class="main-container">
+
+            <div class="section-heading">
+                <span>شروع یک تجربه آسان</span>
+                <h2>چطور غذا رزرو کنیم؟</h2>
+                <p>
+                    تنها با سه مرحله ساده، رزرو غذای خود را انجام بده.
+                </p>
+            </div>
+
+            <div class="steps-grid">
+
+                <div class="step-card">
+                    <div class="step-number">۱</div>
+                    <i class="bi bi-journal-richtext"></i>
+                    <h3>مشاهده منو</h3>
+                    <p>
+                        وارد بخش منوی غذا شو و گزینه‌های موجود را بررسی کن.
+                    </p>
+                </div>
+
+                <div class="step-card">
+                    <div class="step-number">۲</div>
+                    <i class="bi bi-cart-check"></i>
+                    <h3>ثبت رزرو</h3>
+                    <p>
+                        غذای مورد نظر، تاریخ و تعداد را انتخاب و رزرو کن.
+                    </p>
+                </div>
+
+                <div class="step-card">
+                    <div class="step-number">۳</div>
+                    <i class="bi bi-clipboard2-check"></i>
+                    <h3>پیگیری وضعیت</h3>
+                    <p>
+                        از بخش پیگیری، وضعیت رزرو خود را مشاهده کن.
+                    </p>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+
+    <!-- CALL TO ACTION -->
+    <section class="cta-section">
+        <div class="main-container">
+
+            <div class="cta-box">
+
+                <h2>برای انتخاب غذای امروز آماده‌ای؟</h2>
+
+                <p>
+                    منوی غذا را ببین، انتخاب کن و به آسانی رزرو خود را ثبت کن.
+                </p>
+
+                <a href="pages/menu.html" class="cta-btn">
+                    مشاهده منوی غذا
+                    <i class="bi bi-arrow-left"></i>
+                </a>
+
+            </div>
+
+        </div>
+    </section>
+
+</div>
