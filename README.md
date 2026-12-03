@@ -34,7 +34,7 @@
 <li>JavaScript</li>
 <li>Git</li>
 <li>GitHub</li>
-</ul><h2>🔄 روش توسعه پروژه</h2><p><strong>Framework:</strong> Scrum</p><h2>⏳ مدت اجرای پروژه</h2><p><strong>10 روز</strong></p><hr><h2>👥 تقسیم وظایف گروه‌ها و اعضای توسعه‌دهنده</h2><h3>گروه A – صفحه اصلی (Homepage)</h3><p><strong>مسئولیت:</strong> طراحی صفحه اصلی، هدر، فوتر و منوی همبرگری</p><table>
+</ul><h2>🔄 روش توسعه پروژه</h2><p><strong>Framework:</strong> Scrum</p><h2>⏳ مدت اجرای پروژه</h2><p><strong>15 روز</strong></p><hr><h2>👥 تقسیم وظایف گروه‌ها و اعضای توسعه‌دهنده</h2><h3>گروه A – صفحه اصلی (Homepage)</h3><p><strong>مسئولیت:</strong> طراحی صفحه اصلی، هدر، فوتر و منوی همبرگری</p><table>
 <tr>
 <th align="center">ردیف</th>
 <th align="center">نام و نام خانوادگی</th>
