@@ -4,28 +4,74 @@
 
 document.addEventListener("DOMContentLoaded", function () {
 
-    // Load Header
+    // =====================================
+    // LOAD HEADER
+    // =====================================
+
     fetch("sections/header.html")
-        .then(response => response.text())
+        .then(response => {
+            if (!response.ok) {
+                throw new Error("Header file not found");
+            }
+            return response.text();
+        })
         .then(data => {
 
-            document.getElementById("site-header").innerHTML = data;
+            const header = document.getElementById("site-header");
 
-            initializeNavigation();
+            if (header) {
+                header.innerHTML = data;
+                initializeNavigation();
+            }
 
         })
         .catch(error => console.error("Header Error:", error));
 
 
-    // Load Main Section
+    // =====================================
+    // LOAD MAIN SECTION
+    // =====================================
+
     fetch("sections/main-section.html")
-        .then(response => response.text())
+        .then(response => {
+            if (!response.ok) {
+                throw new Error("Main Section file not found");
+            }
+            return response.text();
+        })
         .then(data => {
 
-            document.getElementById("main-content").innerHTML = data;
+            const mainContent = document.getElementById("main-content");
+
+            if (mainContent) {
+                mainContent.innerHTML = data;
+            }
 
         })
         .catch(error => console.error("Main Section Error:", error));
+
+
+    // =====================================
+    // LOAD FOOTER
+    // =====================================
+
+    fetch("sections/footer.html")
+        .then(response => {
+            if (!response.ok) {
+                throw new Error("Footer file not found");
+            }
+            return response.text();
+        })
+        .then(data => {
+
+            const footer = document.getElementById("site-footer");
+
+            if (footer) {
+                footer.innerHTML = data;
+            }
+
+        })
+        .catch(error => console.error("Footer Error:", error));
 
 });
 
@@ -41,7 +87,9 @@ function initializeNavigation() {
 
     if (!menuToggle || !mainNav) return;
 
+
     // Open and close menu
+
     menuToggle.addEventListener("click", function () {
 
         const isOpen = mainNav.classList.toggle("show");
@@ -57,20 +105,26 @@ function initializeNavigation() {
 
     });
 
+
     // Close menu after selecting a link
+
     mainNav.querySelectorAll("a").forEach(function (link) {
 
         link.addEventListener("click", function () {
 
             mainNav.classList.remove("show");
+
             menuToggle.classList.remove("active");
+
             menuToggle.setAttribute("aria-expanded", "false");
 
         });
 
     });
 
+
     // Close menu when clicking outside
+
     document.addEventListener("click", function (event) {
 
         if (
@@ -79,7 +133,9 @@ function initializeNavigation() {
         ) {
 
             mainNav.classList.remove("show");
+
             menuToggle.classList.remove("active");
+
             menuToggle.setAttribute("aria-expanded", "false");
 
         }
