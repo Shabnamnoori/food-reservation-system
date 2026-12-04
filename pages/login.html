@@ -1,0 +1,116 @@
+
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>ورود به حساب کاربری</title>
+
+    <base href="../">
+
+    <link rel="stylesheet" href="assets/bootstrap-icons/bootstrap-icons.css">
+    <link rel="stylesheet" href="assets/css/style.css">
+</head>
+
+<body>
+
+    <main class="login-section">
+
+        <div class="login-container">
+
+            <div class="login-card">
+
+                <div class="login-icon">
+                    <i class="bi bi-person-circle"></i>
+                </div>
+
+                <h1>خوش آمدید!</h1>
+
+                <p class="login-description">
+                    برای ورود به حساب کاربری خود اطلاعات زیر را وارد کنید.
+                </p>
+
+                <form id="loginForm" novalidate>
+
+                    <div class="form-group">
+
+                        <label for="loginEmail">ایمیل</label>
+
+                        <div class="input-wrapper">
+                            <i class="bi bi-envelope"></i>
+
+                            <input
+                                type="email"
+                                id="loginEmail"
+                                placeholder="example@gmail.com"
+                            >
+                        </div>
+
+                        <small class="error-message" id="emailError"></small>
+
+                    </div>
+
+                    <div class="form-group">
+
+                        <label for="loginPassword">رمز عبور</label>
+
+                        <div class="input-wrapper">
+                            <i class="bi bi-lock"></i>
+
+                            <input
+                                type="password"
+                                id="loginPassword"
+                                placeholder="رمز عبور خود را وارد کنید"
+                            >
+
+                            <button
+                                type="button"
+                                class="toggle-password"
+                                id="togglePassword"
+                            >
+                                <i class="bi bi-eye"></i>
+                            </button>
+                        </div>
+
+                        <small class="error-message" id="passwordError"></small>
+
+                    </div>
+
+                    <div class="remember-row">
+                        <label>
+                            <input type="checkbox" id="rememberMe">
+                            مرا به خاطر بسپار
+                        </label>
+                    </div>
+
+                    <div id="loginMessage" class="login-message"></div>
+
+                    <button type="submit" class="login-submit">
+                        ورود به حساب کاربری
+                        <i class="bi bi-arrow-left"></i>
+                    </button>
+
+                </form>
+
+                <div class="register-text">
+                    حساب کاربری ندارید؟
+                    <a href="pages/register.html">ثبت‌نام کنید</a>
+                </div>
+
+                <a href="index.html" class="back-home">
+                    <i class="bi bi-house"></i>
+                    بازگشت به صفحه اصلی
+                </a>
+
+            </div>
+
+        </div>
+
+    </main>
+
+    <script src="assets/js/main.js"></script>
+
+</body>
+</html>

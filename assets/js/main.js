@@ -4,6 +4,14 @@
 
 document.addEventListener("DOMContentLoaded", function () {
 
+    // Load shared page sections only on pages that contain their placeholders.
+    const hasSharedSections =
+        document.getElementById("site-header") ||
+        document.getElementById("main-content") ||
+        document.getElementById("site-footer");
+
+    if (!hasSharedSections) return;
+
     // =====================================
     // LOAD HEADER
     // =====================================
@@ -143,3 +151,149 @@ function initializeNavigation() {
     });
 
 }
+
+/* =====================================
+   LOGIN PAGE JAVASCRIPT
+===================================== */
+
+document.addEventListener("DOMContentLoaded", function () {
+
+    const loginForm = document.getElementById("loginForm");
+
+    if (!loginForm) return;
+
+    const emailInput = document.getElementById("loginEmail");
+    const passwordInput = document.getElementById("loginPassword");
+
+    const emailError = document.getElementById("emailError");
+    const passwordError = document.getElementById("passwordError");
+
+    const loginMessage = document.getElementById("loginMessage");
+
+    const togglePassword = document.getElementById("togglePassword");
+
+
+    // Show and hide password
+
+    togglePassword.addEventListener("click", function () {
+
+        if (passwordInput.type === "password") {
+            passwordInput.type = "text";
+            togglePassword.innerHTML = '<i class="bi bi-eye-slash"></i>';
+        } else {
+            passwordInput.type = "password";
+            togglePassword.innerHTML = '<i class="bi bi-eye"></i>';
+        }
+
+    });
+
+
+    // Login form validation
+
+    loginForm.addEventListener("submit", function (event) {
+
+        event.preventDefault();
+
+        emailError.textContent = "";
+        passwordError.textContent = "";
+
+        loginMessage.textContent = "";
+        loginMessage.className = "login-message";
+
+        const email = emailInput.value.trim();
+        const password = passwordInput.value;
+
+        let isValid = true;
+
+        const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+        if (email === "") {
+            emailError.textContent = "Please enter your email.";
+            isValid = false;
+        } else if (!emailPattern.test(email)) {
+            emailError.textContent = "Please enter a valid email address.";
+            isValid = false;
+        }
+
+        if (password === "") {
+            passwordError.textContent = "Please enter your password.";
+            isValid = false;
+        } else if (password.length < 6) {
+            passwordError.textContent = "Password must be at least 6 characters.";
+            isValid = false;
+        }
+
+        if (!isValid) return;
+
+
+        // Get registered users from Local Storage
+
+        const users = JSON.parse(
+            localStorage.getItem("foodUsers") || "[]"
+        );
+
+        const user = users.find(function (item) {
+
+            return (
+                item.email.toLowerCase() === email.toLowerCase() &&
+                item.password === password
+            );
+
+        });
+
+
+        // Check login information
+
+        if (!user) {
+
+            loginMessage.textContent = "Incorrect email or password.";
+            loginMessage.classList.add("error");
+
+            return;
+        }
+
+
+        // Save current user information
+
+        const currentUser = {
+            name: user.name,
+            email: user.email
+        };
+
+        localStorage.setItem(
+            "currentUser",
+            JSON.stringify(currentUser)
+        );
+
+
+        // Remember me
+
+        if (document.getElementById("rememberMe").checked) {
+            localStorage.setItem("rememberedEmail", email);
+        } else {
+            localStorage.removeItem("rememberedEmail");
+        }
+
+
+        // Success message
+
+        loginMessage.textContent = "Login successful!";
+        loginMessage.classList.add("success");
+
+        setTimeout(function () {
+            window.location.href = "index.html";
+        }, 1000);
+
+    });
+
+
+    // Restore remembered email
+
+    const rememberedEmail = localStorage.getItem("rememberedEmail");
+
+    if (rememberedEmail) {
+        emailInput.value = rememberedEmail;
+        document.getElementById("rememberMe").checked = true;
+    }
+
+});
