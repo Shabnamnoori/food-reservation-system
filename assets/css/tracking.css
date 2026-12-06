@@ -1,0 +1,71 @@
+/* Tracking Page - استایل اختصاصی پیگیری رزروها */
+.tracking-page { min-height:70vh; padding-bottom:65px; background:var(--cream,#EBEBD8); }
+.tracking-container { width:min(1100px,calc(100% - 36px)); margin-inline:auto; }
+.tracking-hero { padding:48px 0 58px; color:var(--cream,#EBEBD8); background:linear-gradient(135deg,var(--olive,#637545),var(--dark-olive,#455230)); }
+.tracking-eyebrow { display:inline-flex; gap:8px; margin-bottom:12px; color:#e6ebda; font-size:13px; }
+.tracking-hero h1 { margin:0 0 8px; color:#fff; font-size:clamp(25px,4vw,34px); }
+.tracking-hero p { margin:0; color:#e6ebda; line-height:2; font-size:14px; }
+.tracking-content { padding-top:32px; }
+.tracking-toolbar { display:flex; align-items:center; justify-content:space-between; gap:20px; margin-bottom:22px; }
+.tracking-caption { color:#78836a; font-size:12px; }
+.tracking-welcome h2 { margin:4px 0 0; color:var(--dark-olive,#455230); font-size:22px; }
+.tracking-search { display:flex; align-items:center; gap:10px; width:min(360px,100%); min-height:46px; padding:0 14px; border:1px solid rgba(69,82,48,.18); border-radius:10px; background:#fff; color:var(--olive,#637545); }
+.tracking-search input { width:100%; min-width:0; border:0; outline:0; background:transparent; color:var(--text,#303629); font:inherit; font-size:13px; }
+.tracking-filters { display:flex; flex-wrap:wrap; gap:9px; margin-bottom:22px; }
+.tracking-filter { min-height:39px; padding:8px 15px; border:1px solid rgba(69,82,48,.18); border-radius:30px; background:#fff; color:var(--dark-olive,#455230); font:inherit; font-size:12px; transition:.2s; }
+.tracking-filter:hover,.tracking-filter.active { border-color:var(--olive,#637545); background:var(--olive,#637545); color:#fff; }
+.tracking-filter:focus-visible,.tracking-primary-link:focus-visible,.tracking-login-link:focus-visible { outline:3px solid var(--sage,#9BA685); outline-offset:3px; }
+.tracking-summary { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:14px; margin-bottom:22px; }
+.tracking-summary-card { display:flex; align-items:center; justify-content:space-between; gap:10px; padding:17px 19px; border:1px solid rgba(69,82,48,.1); border-radius:12px; background:#fff; }
+.tracking-summary-card span { color:#72796b; font-size:12px; }
+.tracking-summary-card strong { color:var(--dark-olive,#455230); font-size:23px; }
+.tracking-results { display:grid; gap:15px; }
+.tracking-card { padding:20px; border:1px solid rgba(69,82,48,.12); border-radius:14px; background:#fff; box-shadow:0 4px 15px rgba(35,45,25,.05); }
+.tracking-card-header { display:flex; align-items:center; gap:13px; padding-bottom:16px; border-bottom:1px solid #edf0e7; }
+.tracking-food-icon { display:grid; place-items:center; width:46px; height:46px; flex:0 0 46px; border-radius:12px; background:#f0f2e8; color:var(--olive,#637545); font-size:21px; }
+.tracking-card-title { min-width:0; flex:1; }
+.tracking-card-title h3 { margin:0 0 4px; color:var(--dark-olive,#455230); font-size:16px; }
+.tracking-code { display:block; color:#858b7c; direction:ltr; text-align:right; font-size:11px; overflow-wrap:anywhere; }
+.tracking-status-badge { display:inline-flex; align-items:center; justify-content:center; gap:6px; flex-shrink:0; padding:7px 11px; border-radius:30px; font-size:11px; white-space:nowrap; }
+.status-pending { color:#8a6415; background:#fff4d8; }
+.status-approved { color:#28643b; background:#e7f5e9; }
+.status-cancelled { color:#a3332d; background:#fdebea; }
+.status-completed { color:#365b83; background:#eaf2fb; }
+.status-unknown { color:#62685d; background:#eef0eb; }
+.tracking-card-details { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:12px; padding-top:16px; }
+.tracking-detail { display:flex; align-items:center; gap:9px; min-width:0; color:var(--olive,#637545); }
+.tracking-detail>i { font-size:18px; }
+.tracking-detail>div { display:flex; flex-direction:column; min-width:0; }
+.tracking-detail-label { color:#858b7c; font-size:11px; }
+.tracking-detail-value { color:var(--dark-olive,#455230); font-size:13px; overflow-wrap:anywhere; }
+.tracking-notes { margin-top:14px; padding:10px 12px; border-radius:8px; background:#f7f8f3; color:#69715f; font-size:12px; line-height:2; overflow-wrap:anywhere; }
+.tracking-card-footer { margin-top:13px; padding-top:11px; border-top:1px solid #edf0e7; color:#929789; font-size:11px; }
+.tracking-empty,.tracking-message { padding:35px 20px; border:1px dashed rgba(69,82,48,.25); border-radius:14px; background:#fff; text-align:center; }
+.tracking-empty>i,.tracking-message>i { color:var(--olive,#637545); font-size:35px; }
+.tracking-empty h3 { margin:10px 0 5px; color:var(--dark-olive,#455230); font-size:18px; }
+.tracking-empty p,.tracking-message p { margin:0 0 15px; color:#7d8474; font-size:13px; line-height:2; }
+.tracking-primary-link,.tracking-login-link { display:inline-flex; align-items:center; justify-content:center; min-height:40px; padding:8px 17px; border-radius:8px; background:var(--olive,#637545); color:#fff; font-size:13px; text-decoration:none; }
+.tracking-login-link { margin-top:5px; }
+.tracking-message { display:flex; align-items:center; justify-content:center; gap:18px; text-align:right; }
+.tracking-message[hidden],.tracking-empty[hidden],#tracking-app[hidden] { display:none!important; }
+.tracking-message strong { display:block; margin-bottom:5px; color:var(--dark-olive,#455230); }
+.visually-hidden { position:absolute; width:1px; height:1px; padding:0; margin:-1px; overflow:hidden; clip:rect(0,0,0,0); white-space:nowrap; border:0; }
+@media(max-width:700px) {
+ .tracking-hero { padding:35px 0 42px; }
+ .tracking-toolbar { align-items:stretch; flex-direction:column; }
+ .tracking-search { width:100%; }
+ .tracking-summary { gap:9px; }
+ .tracking-summary-card { align-items:flex-start; flex-direction:column; padding:13px; }
+ .tracking-summary-card strong { font-size:20px; }
+}
+@media(max-width:480px) {
+ .tracking-container { width:calc(100% - 24px); }
+ .tracking-content { padding-top:22px; }
+ .tracking-filters { flex-wrap:nowrap; overflow-x:auto; padding:2px 1px 8px; }
+ .tracking-filter { flex:0 0 auto; }
+ .tracking-card { padding:15px; }
+ .tracking-card-header { flex-wrap:wrap; }
+ .tracking-status-area { width:100%; padding-right:59px; }
+ .tracking-card-details { grid-template-columns:1fr 1fr; }
+ .tracking-message { align-items:center; flex-direction:column; text-align:center; }
+}
