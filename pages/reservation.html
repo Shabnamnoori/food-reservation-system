@@ -1,38 +1,196 @@
 <!DOCTYPE html>
 <html lang="fa" dir="rtl">
+
 <head>
-  <meta charset="UTF-8"><base href="../"><meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>رزرو غذا | سامانه آنلاین رزرو غذا</title>
-  <link rel="stylesheet" href="assets/css/style.css">
-  <link rel="stylesheet" href="assets/css/sprint-one.css">
+    <meta charset="UTF-8">
+    <base href="../">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>رزرو غذا | سامانه آنلاین رزرو غذا</title>
+
+    <link rel="stylesheet" href="assets/css/style.css">
+    <link rel="stylesheet" href="assets/css/sprint-one.css">
 </head>
+
 <body>
-  <div id="site-header"></div>
-  <main class="reservation-page">
-    <div class="reservation-wrap">
-      <aside class="reservation-aside">
-        <span class="eyebrow" style="color:#dce5c8">رزرو آنلاین</span>
-        <h1>غذایت را از قبل رزرو کن</h1>
-        <p>غذای دلخواه، تاریخ و وعده را انتخاب کن. پس از ثبت، کد پیگیری برای مشاهده وضعیت رزرو در اختیار تو قرار می‌گیرد.</p>
-        <ul><li><i class="bi bi-check-circle"></i> ثبت سریع درخواست</li><li><i class="bi bi-check-circle"></i> امکان مشاهده وضعیت رزرو</li><li><i class="bi bi-check-circle"></i> مدیریت درخواست در حساب کاربری</li></ul>
-      </aside>
-      <section class="reservation-form-card">
-        <h2>اطلاعات رزرو</h2>
-        <form id="reservation-form" class="reservation-form" novalidate>
-          <div class="form-field full"><label for="food-name">انتخاب غذا *</label><select id="food-name" required><option value="">یک غذا انتخاب کنید</option><option>زرشک پلو با مرغ</option><option>قرمه سبزی</option><option>قیمه سیب‌زمینی</option><option>چلوکباب کوبیده</option><option>جوجه کباب زعفرانی</option><option>کباب مخصوص</option><option>پیتزا مخصوص</option><option>برگر ویژه</option><option>پاستا آلفردو</option></select><small class="form-error" id="food-error"></small></div>
-          <div class="form-field"><label for="reservation-date">تاریخ رزرو *</label><input type="date" id="reservation-date" required><small class="form-error" id="date-error"></small></div>
-          <div class="form-field"><label for="meal-time">وعده غذایی *</label><select id="meal-time" required><option value="">انتخاب وعده</option><option value="ناهار">ناهار</option><option value="شام">شام</option></select><small class="form-error" id="meal-error"></small></div>
-          <div class="form-field"><label for="quantity">تعداد پرس *</label><input type="number" id="quantity" min="1" max="10" value="1" required><small class="form-error" id="quantity-error"></small></div>
-          <div class="form-field"><label for="customer-name">نام رزروکننده *</label><input type="text" id="customer-name" autocomplete="name" required><small class="form-error" id="name-error"></small></div>
-          <div class="form-field full"><label for="reservation-notes">توضیحات (اختیاری)</label><textarea id="reservation-notes" rows="3" placeholder="توضیحات یا درخواست خاص..."></textarea></div>
-          <button class="reservation-submit" type="submit">ثبت درخواست رزرو <i class="bi bi-arrow-left"></i></button>
-          <div class="form-feedback" id="reservation-message" role="status" aria-live="polite"></div>
-        </form>
-      </section>
-    </div>
-  </main>
-  <div id="site-footer"></div>
-  <script src="assets/js/main.js"></script>
-  <script src="assets/js/reservation.js"></script>
+
+    <!-- Header -->
+    <div id="site-header"></div>
+
+    <main class="reservation-page">
+
+        <div class="reservation-wrap">
+
+            <!-- معرفی بخش رزرو -->
+            <aside class="reservation-aside">
+
+                <span class="eyebrow" style="color:#dce5c8">
+                    رزرو آنلاین
+                </span>
+
+                <h1>غذایت را از قبل رزرو کن</h1>
+
+                <p>
+                    غذای دلخواه، تاریخ و وعده را انتخاب کن.
+                    پس از ثبت، کد پیگیری برای مشاهده وضعیت رزرو
+                    در اختیار تو قرار می‌گیرد.
+                </p>
+
+                <ul>
+                    <li>
+                        <i class="bi bi-check-circle"></i>
+                        ثبت سریع درخواست
+                    </li>
+
+                    <li>
+                        <i class="bi bi-check-circle"></i>
+                        امکان مشاهده وضعیت رزرو
+                    </li>
+
+                    <li>
+                        <i class="bi bi-check-circle"></i>
+                        مدیریت درخواست در حساب کاربری
+                    </li>
+                </ul>
+
+            </aside>
+
+            <!-- فرم رزرو -->
+            <section class="reservation-form-card">
+
+                <h2>اطلاعات رزرو</h2>
+
+                <form id="reservation-form"
+                      class="reservation-form"
+                      novalidate>
+
+                    <!-- انتخاب غذا -->
+                    <div class="form-field full">
+
+                        <label for="food-name">انتخاب غذا *</label>
+
+                        <select id="food-name" required>
+                            <option value="">یک غذا انتخاب کنید</option>
+                            <option>زرشک پلو با مرغ</option>
+                            <option>قرمه سبزی</option>
+                            <option>قیمه سیب‌زمینی</option>
+                            <option>چلوکباب کوبیده</option>
+                            <option>جوجه کباب زعفرانی</option>
+                            <option>کباب مخصوص</option>
+                            <option>پیتزا مخصوص</option>
+                            <option>برگر ویژه</option>
+                            <option>پاستا آلفردو</option>
+                        </select>
+
+                        <small class="form-error" id="food-error"></small>
+
+                    </div>
+
+                    <!-- تاریخ رزرو -->
+                    <div class="form-field">
+
+                        <label for="reservation-date">تاریخ رزرو *</label>
+
+                        <input
+                            type="date"
+                            id="reservation-date"
+                            required
+                        >
+
+                        <small class="form-error" id="date-error"></small>
+
+                    </div>
+
+                    <!-- وعده غذایی -->
+                    <div class="form-field">
+
+                        <label for="meal-time">وعده غذایی *</label>
+
+                        <select id="meal-time" required>
+                            <option value="">انتخاب وعده</option>
+                            <option value="ناهار">ناهار</option>
+                            <option value="شام">شام</option>
+                        </select>
+
+                        <small class="form-error" id="meal-error"></small>
+
+                    </div>
+
+                    <!-- تعداد پرس -->
+                    <div class="form-field">
+
+                        <label for="quantity">تعداد پرس *</label><input
+                            type="number"
+                            id="quantity"
+                            min="1"
+                            max="10"
+                            value="1"
+                            required
+                        >
+
+                        <small class="form-error" id="quantity-error"></small>
+
+                    </div>
+
+                    <!-- نام رزروکننده -->
+                    <div class="form-field">
+
+                        <label for="customer-name">نام رزروکننده *</label>
+
+                        <input
+                            type="text"
+                            id="customer-name"
+                            autocomplete="name"
+                            required
+                        >
+
+                        <small class="form-error" id="name-error"></small>
+
+                    </div>
+
+                    <!-- توضیحات -->
+                    <div class="form-field full">
+
+                        <label for="reservation-notes">
+                            توضیحات (اختیاری)
+                        </label>
+
+                        <textarea
+                            id="reservation-notes"
+                            rows="3"
+                            placeholder="توضیحات یا درخواست خاص..."
+                        ></textarea>
+
+                    </div>
+
+                    <!-- دکمه ثبت -->
+                    <button class="reservation-submit" type="submit">
+                        ثبت درخواست رزرو
+                        <i class="bi bi-arrow-left"></i>
+                    </button>
+
+                    <!-- پیام ثبت رزرو -->
+                    <div
+                        class="form-feedback"
+                        id="reservation-message"
+                        role="status"
+                        aria-live="polite">
+                    </div>
+
+                </form>
+
+            </section>
+
+        </div>
+
+    </main>
+
+    <!-- Footer -->
+    <div id="site-footer"></div>
+
+    <!-- JavaScript -->
+    <script src="assets/js/main.js"></script>
+    <script src="assets/js/reservation.js"></script>
+
 </body>
 </html>
