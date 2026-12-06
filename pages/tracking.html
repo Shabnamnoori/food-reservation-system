@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <base href="../">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>پیگیری رزروها | سامانه آنلاین رزرو غذا</title>
+  <link rel="stylesheet" href="assets/css/style.css">
+  <link rel="stylesheet" href="assets/css/tracking.css">
+</head>
+<body>
+  <div id="site-header"></div>
+
+  <main class="tracking-page">
+    <section class="tracking-hero">
+      <div class="tracking-container">
+        <span class="tracking-eyebrow"><i class="bi bi-receipt"></i> پنل کاربری</span>
+        <h1>پیگیری رزروهای من</h1>
+        <p>درخواست‌های رزرو خود را مشاهده کنید و از آخرین وضعیت آن‌ها باخبر شوید.</p>
+      </div>
+    </section>
+
+    <section class="tracking-content tracking-container">
+      <div id="tracking-auth-message" class="tracking-message" role="status" aria-live="polite" hidden>
+        <i class="bi bi-person-lock"></i>
+        <div>
+          <strong>برای مشاهده رزروها وارد حساب کاربری شوید.</strong>
+          <p>رزروهای ثبت‌شده به حساب کاربری شما متصل هستند.</p>
+          <a class="tracking-login-link" href="pages/login.html">ورود به حساب کاربری</a>
+        </div>
+      </div>
+
+      <div id="tracking-app" hidden>
+        <div class="tracking-toolbar">
+          <div class="tracking-welcome">
+            <span class="tracking-caption">حساب کاربری</span>
+            <h2 id="tracking-user-name">رزروهای شما</h2>
+          </div>
+          <label class="tracking-search">
+            <i class="bi bi-search" aria-hidden="true"></i>
+            <span class="visually-hidden">جست‌وجو در رزروها</span>
+            <input type="search" id="tracking-search" placeholder="جست‌وجوی غذا یا کد پیگیری..." autocomplete="off">
+          </label>
+        </div>
+
+        <div class="tracking-filters" role="group" aria-label="فیلتر وضعیت رزرو">
+          <button type="button" class="tracking-filter active" data-filter="all" aria-pressed="true">همه رزروها</button>
+          <button type="button" class="tracking-filter" data-filter="pending" aria-pressed="false">در انتظار بررسی</button>
+          <button type="button" class="tracking-filter" data-filter="approved" aria-pressed="false">تأییدشده</button>
+          <button type="button" class="tracking-filter" data-filter="cancelled" aria-pressed="false">لغوشده</button>
+          <button type="button" class="tracking-filter" data-filter="completed" aria-pressed="false">انجام‌شده</button>
+        </div>
+
+        <div class="tracking-summary">
+          <div class="tracking-summary-card"><span>مجموع رزروها</span><strong id="tracking-total">۰</strong></div>
+          <div class="tracking-summary-card"><span>در انتظار بررسی</span><strong id="tracking-pending">۰</strong></div>
+          <div class="tracking-summary-card"><span>تأییدشده</span><strong id="tracking-approved">۰</strong></div>
+        </div>
+
+        <div id="tracking-results" class="tracking-results" aria-live="polite"></div>
+
+        <div id="tracking-empty" class="tracking-empty" hidden>
+          <i class="bi bi-calendar2-x"></i>
+          <h3>رزروی پیدا نشد</h3>
+          <p>هنوز رزروی ثبت نکرده‌اید یا موردی با فیلتر انتخاب‌شده وجود ندارد.</p>
+          <a href="pages/reservation.html" class="tracking-primary-link">ثبت رزرو جدید</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div id="site-footer"></div>
+
+  <script src="assets/js/auth-storage.js"></script>
+  <script src="assets/js/main.js"></script>
+  <script src="assets/js/tracking-status.js"></script>
+  <script src="assets/js/tracking-list.js"></script>
+</body>
+</html>
