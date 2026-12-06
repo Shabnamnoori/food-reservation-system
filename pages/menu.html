@@ -1,51 +1,38 @@
 <!DOCTYPE html>
 <html lang="fa" dir="rtl">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>منوی غذاها | سامانه رزرو غذا</title>
-    
-    
-    <link rel="stylesheet" href="../assets/css/style.css">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>منوی کامل غذاها | سامانه رزرو غذا</title>
+  <base href="../">
+  <link rel="stylesheet" href="assets/css/style.css">
+  <link rel="stylesheet" href="assets/css/menu-card.css">
+  <link rel="stylesheet" href="assets/css/sprint-one.css">
 </head>
 <body>
-
-   
-    <header class="main-header">
-        
-    </header>
-
-   
-    <main class="menu-page">
-        
-        
-        <section class="page-header">
-            <h1>منوی کامل غذاها</h1>
-            <p>غذای مورد علاقه خود را انتخاب کنید</p>
-        </section>
-
-        
-        <section class="menu-filters" id="menu-filters">
-            
-            <p style="color: gray; text-align: center;">بخش فیلترها (در حال ساخت...)</p>
-        </section>
-
-        
-        <section class="menu-grid" id="menu-grid">
-            
-            <p style="color: gray; text-align: center;">کارت‌های غذا (در حال ساخت...)</p>
-        </section>
-
-    </main>
-
-    
-    
-       
-    <footer class="main-footer">
-        
-    </footer>
-
-    
-    <script src="../assets/js/menu.js"></script>
+  <div id="site-header"></div>
+  <main class="menu-page">
+    <section class="page-header">
+      <h1>منوی کامل غذاها</h1>
+      <p>غذای مورد علاقه‌ات را پیدا کن و برای وعده دلخواه رزرو کن.</p>
+    </section>
+    <section class="menu-filters" aria-label="جستجو و فیلتر غذاها">
+      <div class="menu-search-wrap">
+        <i class="bi bi-search" aria-hidden="true"></i>
+        <input type="search" id="food-search" placeholder="جستجوی نام یا توضیحات غذا..." aria-label="جستجوی غذا">
+      </div>
+      <div class="filter-buttons" role="group" aria-label="فیلتر دسته‌بندی غذا">
+        <button type="button" class="filter-btn active" data-category="all" aria-pressed="true">همه غذاها</button>
+        <button type="button" class="filter-btn" data-category="iranian" aria-pressed="false">غذای ایرانی</button>
+        <button type="button" class="filter-btn" data-category="kebab" aria-pressed="false">کباب</button>
+        <button type="button" class="filter-btn" data-category="fastfood" aria-pressed="false">فست‌فود</button>
+      </div>
+    </section>
+    <section class="menu-grid" id="menu-grid" aria-live="polite"></section>
+    <p class="menu-empty" id="menu-empty" hidden>غذایی با این مشخصات پیدا نشد. عبارت جستجو یا دسته‌بندی را تغییر دهید.</p>
+  </main>
+  <div id="site-footer"></div>
+  <script src="assets/js/menu.js"></script>
+  <script src="assets/js/main.js"></script>
 </body>
 </html>

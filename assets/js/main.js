@@ -47,12 +47,38 @@ document.addEventListener("DOMContentLoaded", function () {
             }
             return response.text();
         })
-        .then(data => {
+        .then(async data => {
 
             const mainContent = document.getElementById("main-content");
+            if (!mainContent) return;
 
-            if (mainContent) {
-                mainContent.innerHTML = data;
+            mainContent.innerHTML = data;
+
+            // Sprint 1: load Daily Food and popular food cards after the homepage hero.
+            const sections = [
+                "sections/daily-food.html",
+                "sections/home-foods.html"
+            ];
+
+            for (const sectionPath of sections) {
+                try {
+                    const response = await fetch(sectionPath);
+                    if (!response.ok) throw new Error(sectionPath + " not found");
+                    mainContent.insertAdjacentHTML("beforeend", await response.text());
+                } catch (error) {
+                    console.error("Homepage section error:", error);
+                }
+            }
+
+            // Load the reusable food-card component after its container exists.
+            try {
+                const cardResponse = await fetch("sections/food-card.htm");
+                if (!cardResponse.ok) throw new Error("Food card component not found");
+                const cardMarkup = await cardResponse.text();
+                const foodGrid = document.getElementById("home-food-grid");
+                if (foodGrid) foodGrid.innerHTML = cardMarkup;
+            } catch (error) {
+                console.error("Home food cards error:", error);
             }
 
         })

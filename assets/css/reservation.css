@@ -1,0 +1,420 @@
+/* ==============================
+   Reservation Page
+   Food Reservation System
+============================== */
+
+/* تنظیمات عمومی صفحه */
+
+.reservation-header,
+.reservation-hero,
+.reservation-section,
+.reservation-footer {
+    direction: rtl;
+}
+
+.reservation-header {
+    background-color: #455230;
+    padding: 16px 0;
+    box-shadow: 0 3px 12px rgba(0, 0, 0, 0.08);
+}
+
+/* ==============================
+   Navigation
+============================== */
+
+.reservation-nav {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+}
+
+.reservation-logo {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    color: #EBEBD8;
+    font-size: 21px;
+    font-weight: bold;
+    text-decoration: none;
+    white-space: nowrap;
+}
+
+.reservation-logo i {
+    font-size: 25px;
+}
+
+.reservation-logo:hover {
+    color: #ffffff;
+}
+
+.reservation-nav-links {
+    display: flex;
+    align-items: center;
+    gap: 25px;
+}
+
+.reservation-nav-links a {
+    color: #EBEBD8;
+    text-decoration: none;
+    font-size: 14px;
+    transition: color 0.3s ease;
+}
+
+.reservation-nav-links a:hover {
+    color: #ffffff;
+}
+
+/* ==============================
+   Hero Section
+============================== */
+
+.reservation-hero {
+    background: linear-gradient(
+        135deg,
+        #637545,
+        #455230
+    );
+
+    padding: 65px 15px;
+    text-align: center;
+    color: #ffffff;
+}
+
+.reservation-intro {
+    max-width: 700px;
+    margin: 0 auto;
+}
+
+.reservation-label {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background-color: rgba(235, 235, 216, 0.15);
+    color: #EBEBD8;
+    padding: 9px 18px;
+    border-radius: 30px;
+    font-size: 14px;
+    margin-bottom: 20px;
+}
+
+.reservation-intro h1 {
+    font-size: 32px;
+    font-weight: bold;
+    margin-bottom: 15px;
+    line-height: 1.8;
+}
+
+.reservation-intro p {
+    color: #EBEBD8;
+    font-size: 16px;
+    line-height: 2;
+    margin-bottom: 0;
+}
+
+/* ==============================
+   Reservation Section
+============================== */
+
+.reservation-section {
+    background-color: #EBEBD8;
+    padding: 65px 15px;
+}
+
+.reservation-card {
+    max-width: 650px;
+    margin: 0 auto;
+    background-color: #ffffff;
+    padding: 35px;
+    border-radius: 18px;
+    box-shadow: 0 8px 30px rgba(69, 82, 48, 0.10);
+}
+
+/* عنوان فرم */
+
+.reservation-card-title {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    margin-bottom: 30px;
+    padding-bottom: 20px;
+    border-bottom: 1px solid #e8eadf;
+}
+
+.reservation-icon {
+    width: 55px;
+    height: 55px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background-color: #EBEBD8;
+    color: #637545;
+    border-radius: 14px;
+    font-size: 25px;
+    flex-shrink: 0;
+}
+
+.reservation-card-title h2 {
+    color: #455230;
+    font-size: 22px;
+    font-weight: bold;
+    margin-bottom: 6px;
+}
+
+.reservation-card-title p {
+    color: #888888;
+    font-size: 13px;
+    margin-bottom: 0;
+}
+
+/* ==============================
+   Form Fields
+============================== */
+
+.reservation-form-group {
+    margin-bottom: 22px;
+}
+
+.reservation-form-group label {
+    display: block;
+    color: #455230;
+    font-size: 14px;
+    font-weight: bold;
+    margin-bottom: 10px;
+}
+
+.reservation-form-group label i {
+    margin-left: 6px;
+    color: #637545;
+}
+
+.reservation-form-group .form-control,
+.reservation-form-group .form-select {
+    width: 100%;
+    min-height: 48px;
+    border: 1px solid #dfe3d5;
+    border-radius: 9px;
+    padding: 10px 13px;
+    background-color: #ffffff;
+    color: #455230;
+    font-size: 14px;
+    transition: all 0.3s ease;
+}
+
+.reservation-form-group textarea.form-control {
+    min-height: 100px;
+    resize: vertical;
+}
+
+.reservation-form-group .form-control:focus,
+.reservation-form-group .form-select:focus {
+    border-color: #637545;
+    outline: none;
+    box-shadow: 0 0 0 3px rgba(99, 117, 69, 0.12);
+}
+
+.reservation-form-group .form-control::placeholder {
+    color: #aaaaaa;
+}
+
+/* پیام خطا */
+.field-error {
+    display: block;
+    color: #dc3545;
+    font-size: 12px;
+    margin-top: 7px;
+    min-height: 15px;
+}
+
+/* ==============================
+   Reservation Rules
+============================== */
+
+.reservation-rules {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    background-color: #f5f6ef;
+    border-right: 4px solid #9BA685;
+    padding: 15px;
+    border-radius: 8px;
+    margin: 25px 0;
+}
+
+.reservation-rules i {
+    color: #637545;
+    font-size: 19px;
+    margin-top: 2px;
+    flex-shrink: 0;
+}
+
+.reservation-rules p {
+    color: #637545;
+    font-size: 13px;
+    line-height: 2;
+    margin: 0;
+}
+
+/* ==============================
+   Submit Button
+============================== */
+
+.reservation-submit {
+    width: 100%;
+    min-height: 50px;
+    background-color: #637545;
+    color: #ffffff;
+    border: none;
+    border-radius: 10px;
+    font-size: 16px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.reservation-submit i {
+    margin-left: 7px;
+}
+
+.reservation-submit:hover {
+    background-color: #455230;
+    transform: translateY(-2px);
+    box-shadow: 0 5px 15px rgba(69, 82, 48, 0.2);
+}
+
+.reservation-submit:active {
+    transform: translateY(0);
+}
+
+.reservation-submit:focus-visible {
+    outline: 3px solid #9BA685;
+    outline-offset: 3px;
+}
+
+.reservation-submit:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+    transform: none;
+}
+
+/* ==============================
+   Messages
+============================== */
+
+.reservation-message {
+    margin-bottom: 15px;
+}
+
+.reservation-message:empty {
+    display: none;
+}
+
+.reservation-message .alert {
+    border-radius: 9px;
+    font-size: 14px;
+    line-height: 1.8;
+    margin-bottom: 0;
+}
+
+/* ==============================
+   Footer
+============================== */
+
+.reservation-footer {
+    background-color: #455230;
+    color: #EBEBD8;
+    padding: 25px 15px;
+    text-align: center;
+}
+
+.reservation-footer p {
+    font-size: 13px;
+    margin-bottom: 10px;
+}
+
+.reservation-footer a {
+    color: #EBEBD8;
+    text-decoration: none;
+    font-size: 13px;
+    transition: color 0.3s ease;
+}
+
+.reservation-footer a:hover {
+    color: #ffffff;
+}
+
+/* ==============================
+   Responsive Design
+============================== */
+
+@media (max-width: 768px) {
+
+    .reservation-nav {
+        flex-direction: column;
+        gap: 15px;
+    }
+
+    .reservation-nav-links {
+        justify-content: center;
+        flex-wrap: wrap;
+        gap: 15px;
+    }
+
+    .reservation-hero {
+        padding: 45px 15px;
+    }
+
+    .reservation-intro h1 {
+        font-size: 25px;
+    }
+
+    .reservation-intro p {
+        font-size: 14px;
+    }
+
+    .reservation-section {
+        padding: 40px 12px;
+    }
+
+    .reservation-card {
+        padding: 25px 18px;
+    }
+
+}
+
+@media (max-width: 480px) {
+
+    .reservation-logo {
+        font-size: 18px;
+    }
+
+    .reservation-nav-links {
+        gap: 12px;
+    }
+
+    .reservation-nav-links a {
+        font-size: 12px;
+    }
+
+    .reservation-intro h1 {
+        font-size: 22px;
+    }
+
+    .reservation-card-title h2 {
+        font-size: 19px;
+    }
+
+    .reservation-card {
+        padding: 22px 15px;
+    }
+
+    .reservation-form-group .form-control,
+    .reservation-form-group .form-select {
+        font-size: 13px;
+    }
+
+    .reservation-submit {
+        font-size: 14px;
+    }
+
+}
