@@ -212,6 +212,7 @@ document.addEventListener("DOMContentLoaded", function () {
             renderFoods();
         });
     });
+    
 
     // شروع بارگذاری
     loadTemplate();
