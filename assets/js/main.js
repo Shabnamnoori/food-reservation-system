@@ -121,6 +121,15 @@ function initializeNavigation() {
 
     if (!menuToggle || !mainNav) return;
 
+    // Highlight the navigation item matching the current page.
+    const currentPath = window.location.pathname.replace(/\\/g, "/");
+    mainNav.querySelectorAll(".nav-link").forEach(function (link) {
+        link.classList.remove("active");
+        const linkPath = new URL(link.getAttribute("href"), document.baseURI).pathname;
+        if (linkPath === currentPath || (currentPath.endsWith("/") && linkPath.endsWith("/index.html"))) {
+            link.classList.add("active");
+        }
+    });
 
     // Open and close menu
 
@@ -252,45 +261,19 @@ document.addEventListener("DOMContentLoaded", function () {
         if (!isValid) return;
 
 
-        // Get registered users from Local Storage
-
-        const users = JSON.parse(
-            localStorage.getItem("foodUsers") || "[]"
-        );
-
-        const user = users.find(function (item) {
-
-            return (
-                item.email.toLowerCase() === email.toLowerCase() &&
-                item.password === password
-            );
-
-        });
-
-
-        // Check login information
-
-        if (!user) {
-
-            loginMessage.textContent = "Incorrect email or password.";
+        // Authenticate using the same storage as registration
+        if (!window.AuthStorage) {
+            loginMessage.textContent = "سامانه ورود بارگذاری نشده است. صفحه را دوباره بارگذاری کنید.";
             loginMessage.classList.add("error");
-
             return;
         }
 
-
-        // Save current user information
-
-        const currentUser = {
-            name: user.name,
-            email: user.email
-        };
-
-        localStorage.setItem(
-            "currentUser",
-            JSON.stringify(currentUser)
-        );
-
+        AuthStorage.login(email, password).then(function (result) {
+            if (!result.success) {
+                loginMessage.textContent = result.message;
+                loginMessage.classList.add("error");
+                return;
+            }
 
         // Remember me
 
@@ -309,6 +292,10 @@ document.addEventListener("DOMContentLoaded", function () {
         setTimeout(function () {
             window.location.href = "index.html";
         }, 1000);
+        }).catch(function () {
+            loginMessage.textContent = "خطایی هنگام ورود رخ داد.";
+            loginMessage.classList.add("error");
+        });
 
     });
 

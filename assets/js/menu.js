@@ -25,7 +25,7 @@ document.addEventListener("DOMContentLoaded", function () {
             category: "iranian",
             label: "غذای ایرانی",
             price: "۱۶۰٬۰۰۰ تومان",
-            image: "assets/images/product/pasta.jpg"
+            image: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSDpKnQrjJ-y8Rm6fMjhtJ92aYMA1btNaBd3WDo8SZdXA&s=10"
         },
         {
             name: "قیمه سیب‌زمینی",
@@ -33,7 +33,7 @@ document.addEventListener("DOMContentLoaded", function () {
             category: "iranian",
             label: "غذای ایرانی",
             price: "۱۵۰٬۰۰۰ تومان",
-            image: "assets/images/product/pasta.jpg"
+            image: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTw5G3NQxzcJj0GZJCkrG5xuk5YkEuZeLpsUe5peI3JvIrvYFTW8Fn2EwHt&s=10"
         },
         {
             name: "چلوکباب کوبیده",
@@ -49,7 +49,7 @@ document.addEventListener("DOMContentLoaded", function () {
             category: "kebab",
             label: "کباب",
             price: "۱۹۰٬۰۰۰ تومان",
-            image: "assets/images/product/chicken.jpg"
+            image: "https://blog.okcs.com/wp-content/uploads/2019/11/%D8%AC%D9%88%D8%AC%D9%87-%DA%A9%D8%A8%D8%A7%D8%A8-%DB%B2.jpg"
         },
         {
             name: "کباب مخصوص",

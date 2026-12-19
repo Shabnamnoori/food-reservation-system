@@ -1,4 +1,4 @@
-[12/6/2026 1:48 PM] ShabnamNouri: document.addEventListener("DOMContentLoaded", function () {
+document.addEventListener("DOMContentLoaded", function () {
 
     const form = document.getElementById("reservation-form");
 
@@ -24,7 +24,7 @@
         const month = String(today.getMonth() + 1).padStart(2, "0");
         const day = String(today.getDate()).padStart(2, "0");
 
-        return ${year}-${month}-${day};
+        return `${year}-${month}-${day}`;
     }
 
     const today = getLocalDate();
@@ -148,7 +148,7 @@
             showError("meal-error", "لطفاً وعده غذایی را انتخاب کنید.");
             valid = false;
         }
-[12/6/2026 1:48 PM] ShabnamNouri: if (
+if (
             !Number.isInteger(quantity) ||
             quantity < 1 ||
             quantity > 10
