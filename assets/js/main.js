@@ -4,6 +4,7 @@
 
 document.addEventListener("DOMContentLoaded", function () {
 
+    // Load shared page sections only on pages that contain their placeholders.
     const hasSharedSections =
         document.getElementById("site-header") ||
         document.getElementById("main-content") ||
@@ -23,12 +24,14 @@ document.addEventListener("DOMContentLoaded", function () {
             return response.text();
         })
         .then(data => {
+
             const header = document.getElementById("site-header");
 
             if (header) {
                 header.innerHTML = data;
                 initializeNavigation();
             }
+
         })
         .catch(error => console.error("Header Error:", error));
 
@@ -47,11 +50,11 @@ document.addEventListener("DOMContentLoaded", function () {
         .then(async data => {
 
             const mainContent = document.getElementById("main-content");
-
             if (!mainContent) return;
 
             mainContent.innerHTML = data;
 
+            // Sprint 1: load Daily Food and popular food cards after the homepage hero.
             const sections = [
                 "sections/daily-food.html",
                 "sections/home-foods.html"
@@ -60,19 +63,22 @@ document.addEventListener("DOMContentLoaded", function () {
             for (const sectionPath of sections) {
                 try {
                     const response = await fetch(sectionPath);
-
-                    if (!response.ok) {
-                        throw new Error(sectionPath + " not found");
-                    }
-
-                    mainContent.insertAdjacentHTML(
-                        "beforeend",
-                        await response.text()
-                    );
-
+                    if (!response.ok) throw new Error(sectionPath + " not found");
+                    mainContent.insertAdjacentHTML("beforeend", await response.text());
                 } catch (error) {
                     console.error("Homepage section error:", error);
                 }
+            }
+
+            // Load the reusable food-card component after its container exists.
+            try {
+                const cardResponse = await fetch("sections/food-card.htm");
+                if (!cardResponse.ok) throw new Error("Food card component not found");
+                const cardMarkup = await cardResponse.text();
+                const foodGrid = document.getElementById("home-food-grid");
+                if (foodGrid) foodGrid.innerHTML = cardMarkup;
+            } catch (error) {
+                console.error("Home food cards error:", error);
             }
 
         })
@@ -115,29 +121,15 @@ function initializeNavigation() {
 
     if (!menuToggle || !mainNav) return;
 
+    // Highlight the navigation item matching the current page.
     const currentPath = window.location.pathname.replace(/\\/g, "/");
-
     mainNav.querySelectorAll(".nav-link").forEach(function (link) {
-
         link.classList.remove("active");
-
-        const linkPath = new URL(
-            link.getAttribute("href"),
-            document.baseURI
-        ).pathname;
-
-        if (
-            linkPath === currentPath ||
-            (
-                currentPath.endsWith("/") &&
-                linkPath.endsWith("/index.html")
-            )
-        ) {
+        const linkPath = new URL(link.getAttribute("href"), document.baseURI).pathname;
+        if (linkPath === currentPath || (currentPath.endsWith("/") && linkPath.endsWith("/index.html"))) {
             link.classList.add("active");
         }
-
     });
-
 
     // Open and close menu
 
@@ -195,7 +187,6 @@ function initializeNavigation() {
 
 }
 
-
 /* =====================================
    LOGIN PAGE JAVASCRIPT
 ===================================== */
@@ -219,19 +210,17 @@ document.addEventListener("DOMContentLoaded", function () {
 
     // Show and hide password
 
-    if (togglePassword) {
-        togglePassword.addEventListener("click", function () {
+    togglePassword.addEventListener("click", function () {
 
-            if (passwordInput.type === "password") {
-                passwordInput.type = "text";
-                togglePassword.innerHTML = '<i class="bi bi-eye-slash"></i>';
-            } else {
-                passwordInput.type = "password";
-                togglePassword.innerHTML = '<i class="bi bi-eye"></i>';
-            }
+        if (passwordInput.type === "password") {
+            passwordInput.type = "text";
+            togglePassword.innerHTML = '<i class="bi bi-eye-slash"></i>';
+        } else {
+            passwordInput.type = "password";
+            togglePassword.innerHTML = '<i class="bi bi-eye"></i>';
+        }
 
-        });
-    }
+    });
 
 
     // Login form validation
@@ -273,48 +262,40 @@ document.addEventListener("DOMContentLoaded", function () {
 
 
         // Authenticate using the same storage as registration
-
         if (!window.AuthStorage) {
             loginMessage.textContent = "سامانه ورود بارگذاری نشده است. صفحه را دوباره بارگذاری کنید.";
             loginMessage.classList.add("error");
             return;
         }
 
-        AuthStorage.login(email, password)
-            .then(function (result) {
-
-                if (!result.success) {
-                    loginMessage.textContent = result.message;
-                    loginMessage.classList.add("error");
-                    return;
-                }
-
-
-                // Remember me
-
-                const rememberMe = document.getElementById("rememberMe");
-
-                if (rememberMe && rememberMe.checked) {
-                    localStorage.setItem("rememberedEmail", email);
-                } else {
-                    localStorage.removeItem("rememberedEmail");
-                }
-
-
-                // Success message
-
-                loginMessage.textContent = "Login successful!";
-                loginMessage.classList.add("success");
-
-                setTimeout(function () {
-                    window.location.href = "index.html";
-                }, 1000);
-
-            })
-            .catch(function () {
-                loginMessage.textContent = "خطایی هنگام ورود رخ داد.";
+        AuthStorage.login(email, password).then(function (result) {
+            if (!result.success) {
+                loginMessage.textContent = result.message;
                 loginMessage.classList.add("error");
-            });
+                return;
+            }
+
+        // Remember me
+
+        if (document.getElementById("rememberMe").checked) {
+            localStorage.setItem("rememberedEmail", email);
+        } else {
+            localStorage.removeItem("rememberedEmail");
+        }
+
+
+        // Success message
+
+        loginMessage.textContent = "Login successful!";
+        loginMessage.classList.add("success");
+
+        setTimeout(function () {
+            window.location.href = "index.html";
+        }, 1000);
+        }).catch(function () {
+            loginMessage.textContent = "خطایی هنگام ورود رخ داد.";
+            loginMessage.classList.add("error");
+        });
 
     });
 
@@ -325,12 +306,7 @@ document.addEventListener("DOMContentLoaded", function () {
 
     if (rememberedEmail) {
         emailInput.value = rememberedEmail;
-
-        const rememberMe = document.getElementById("rememberMe");
-
-        if (rememberMe) {
-            rememberMe.checked = true;
-        }
+        document.getElementById("rememberMe").checked = true;
     }
 
 });
