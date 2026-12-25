@@ -356,7 +356,7 @@
 </p>
 
 <p align="center">
-<a href="لینک-واقعی-برد-اسکرام"><strong>🔗 مشاهده برد اسکرام پروژه</strong></a>
+<a href="https://github.com/users/Shabnamnoori/projects/6/views/2"><strong>🔗 مشاهده برد اسکرام پروژه</strong></a>
 </p>
 
 <h2>📝 مستندسازی پروژه</h2>
